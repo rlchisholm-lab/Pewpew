@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruins: Campaign</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="game">
+      <canvas id="minimap" width="180" height="180"></canvas>
+
+      <div id="hud">
+        <div class="objective">
+          <span class="eyebrow">OBJECTIVE</span>
+          <strong id="objectiveText">Secure the compound</strong>
+        </div>
+        <div class="health-panel">
+          <span class="eyebrow">VITALS</span>
+          <div class="health-track"><div id="healthBar"></div></div>
+          <strong id="healthText">100</strong>
+        </div>
+        <div class="ammo">
+          <strong id="ammoText">30</strong>
+          <span>/ <span id="reserveText">180</span></span>
+        </div>
+        <div class="weapon-name">M4 CARBINE</div>
+      </div>
+
+      <div id="crosshair"><i></i><i></i><i></i><i></i></div>
+      <div id="damageFlash"></div>
+      <div id="cinematicFade"></div>
+      <div id="message"></div>
+      <div id="assetStatus" class="hidden" aria-live="polite">
+        <span id="assetLabel">STREAMING GAME ASSETS</span>
+        <div class="asset-track"><i id="assetProgress"></i></div>
+      </div>
+
+      <div id="startScreen" class="overlay">
+        <div class="panel">
+          <span class="kicker">OPERATION 01 · THE RECRUIT</span>
+          <h1>BLACK <em>RUINS</em></h1>
+          <p>You were dragged out of the ruins before dawn. Get up. Someone is waiting outside.</p>
+          <p class="touch-help">Touch controls: left thumb moves; drag the right side to look.</p>
+          <button id="startButton">WAKE UP</button>
+          <div class="controls">
+            <span><b>WASD</b> Move</span>
+            <span><b>MOUSE</b> Aim</span>
+            <span><b>LMB</b> Fire</span>
+            <span><b>R</b> Reload</span>
+            <span><b>SHIFT</b> Sprint</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="dialogueScreen" class="hidden">
+        <div class="dialogue-card">
+          <span class="kicker" id="speakerName">SQUAD LEADER</span>
+          <p id="dialogueText"></p>
+          <button id="dialogueButton">NEXT</button>
+        </div>
+      </div>
+
+      <div id="touchControls">
+        <div id="touchLookArea" class="touch-control" aria-label="Drag to look"><span>DRAG TO LOOK</span></div>
+        <div id="movePad" class="touch-control" aria-label="Move">
+          <div id="moveStick"></div>
+          <span>MOVE</span>
+        </div>
+        <div id="touchButtons">
+          <button id="fireTouch" class="touch-control">FIRE</button>
+          <button id="sprintTouch" class="touch-control">RUN</button>
+          <button id="reloadTouch" class="touch-control">RELOAD</button>
+        </div>
+      </div>
+
+      <div id="missionScreen" class="overlay hidden">
+        <div class="panel compact">
+          <span class="kicker" id="missionKicker">MISSION COMPLETE</span>
+          <h2 id="missionTitle">SECTOR CLEAR</h2>
+          <button id="continueButton">CONTINUE</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
